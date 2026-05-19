@@ -1,0 +1,446 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* VARIABLES LIGHT (CAFÉ) */
+:root {
+    --bg: #f7f5f3;
+    --text: #2e2e2e;
+    --primary: #8b5e3c;
+    --secondary: #ffffff;
+    --accent: #111;
+}
+
+/* DARK MODE (MORADO + GRIS + NEGRO) */
+body.dark-mode {
+    --bg: #1f1f1f;
+    --text: #eaeaea;
+    --primary: #6a0dad;
+    --secondary: #2c2c2c;
+    --accent: #000;
+}
+
+/* BASE */
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    height: 320px;
+}
+
+.hero-left {
+    width: 50%;
+}
+
+/* FOTO */
+.hero-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 10%;
+}
+
+/* LADO DERECHO */
+.hero-right {
+    width: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px;
+}
+
+/* TEXTO HERO */
+.hero-right h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 600;
+}
+
+.sub {
+    font-style: italic;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+.desc {
+    margin-top: 15px;
+    max-width: 320px;
+    line-height: 1.5;
+}
+
+/* NAV */
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 18px;
+    background: var(--secondary);
+    position: relative;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* LINKS */
+.menu a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* ANIMACIÓN */
+.menu a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: var(--primary);
+    left: 0;
+    bottom: 0;
+    transition: 0.3s ease;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+/* BOTÓN TEMA */
+#theme-toggle {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* CONTENIDO */
+.contenido {
+    flex: 1;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* ABOUT */
+.about {
+    max-width: 700px;
+    text-align: center;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    line-height: 1.6;
+}
+
+/* FOOTER */
+.footer {
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* ICONOS */
+.social a {
+    margin: 0 12px;
+    font-size: 24px;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.social a:hover {
+    transform: translateY(-3px);
+}
+
+/* COLORES REALES */
+.linkedin i { color: #0077b5; }
+.github i { color: #ffffff; }
+.whatsapp i { color: #25D366; }
+
+/* WHATSAPP */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 14px;
+    border-radius: 50%;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .hero-left,
+    .hero-right {
+        width: 100%;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+/* ========================= */
+/* FORMULARIO CONTACTO */
+/* ========================= */
+
+.form-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.form-contacto input,
+.form-contacto textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+}
+
+.form-contacto input:focus,
+.form-contacto textarea:focus {
+    border-color: var(--primary);
+}
+
+.form-contacto textarea {
+    resize: none;
+    height: 120px;
+}
+
+.form-contacto button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.form-contacto button:hover {
+    opacity: 0.9;
+}
+
+/* ========================= */
+/* CERTIFICADOS */
+/* ========================= */
+
+/* GRID PRINCIPAL */
+.certificados-grid {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr; /* 🔥 uno por fila */
+    gap: 30px;
+    width: 100%;
+}
+
+/* CARD */
+.certificado-card {
+    background: var(--secondary);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 100%;
+}
+
+/* IMÁGENES */
+.certificado-card img {
+    width: 100%;
+    height: 80vh; /* 🔥 ocupa casi toda la pantalla */
+    object-fit: contain; /* 🔥 no se corta */
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+/* PDF */
+.certificado-card iframe {
+    width: 100%;
+    height: 85vh; /* 🔥 casi pantalla completa */
+    border: none;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+/* NOMBRE ARCHIVO */
+.certificado-card a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 16px;
+    display: block;
+    margin-top: 8px;
+    word-break: break-word;
+}
+
+/* ========================= */
+/* ACCIONES ABAJO */
+/* ========================= */
+
+.acciones-certificados {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* FORMULARIOS */
+.acciones-certificados form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* INPUT Y SELECT */
+.acciones-certificados select,
+.acciones-certificados input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-family: 'Inter', sans-serif;
+}
+
+/*
+BOTÓN ELIMINAR
+.btn-eliminar {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+BOTÓN RENOMBRAR
+.btn-renombrar {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+*/
+
+/* ========================= */
+/* HABILIDADES NUEVO DISEÑO */
+/* ========================= */
+
+.habilidades-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px;
+}
+
+.habilidades-section h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 50px;
+    color: var(--primary);
+}
+
+/* GRID */
+.habilidades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+/* CARD */
+.habilidad-card {
+    background: var(--secondary);
+    border-radius: 18px;
+    padding: 35px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* TITULO */
+.habilidad-card h3 {
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* CONTENEDOR SKILLS */
+.skills-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* ETIQUETAS */
+.skill-tag {
+    background: var(--bg);
+    color: var(--text);
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* NIVELES */
+.avanzado {
+    background: #27ae60;
+    color: white;
+}
+
+.intermedio {
+    background: #f39c12;
+    color: white;
+}
+
+.basico {
+    background: #3498db;
+    color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .habilidades-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
